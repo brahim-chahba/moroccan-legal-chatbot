@@ -1,0 +1,47 @@
+{
+  "raw_rows": 5312,
+  "parse_errors": 0,
+  "candidate_rows_before_sampling": 1940,
+  "selected_rows": 100,
+  "rejected_rows": 3372,
+  "selected_language_distribution": {
+    "ar": 34,
+    "en": 33,
+    "fr": 33
+  },
+  "selected_domain_distribution": {
+    "civil_law": 17,
+    "criminal_law": 17,
+    "family_law": 16,
+    "labor_law": 6,
+    "nationality_law": 15,
+    "unknown": 15,
+    "administrative_law": 7,
+    "civil_status": 5,
+    "commercial_law": 2
+  },
+  "candidate_language_distribution": {
+    "en": 1363,
+    "fr": 304,
+    "ar": 273
+  },
+  "candidate_domain_distribution": {
+    "family_law": 676,
+    "unknown": 817,
+    "civil_law": 220,
+    "criminal_law": 58,
+    "civil_status": 11,
+    "labor_law": 6,
+    "nationality_law": 143,
+    "administrative_law": 7,
+    "commercial_law": 2
+  },
+  "rejection_reasons": {
+    "no_article_reference": 2933,
+    "bad_generation_artifact": 170,
+    "too_short": 154,
+    "low_quality_score": 12,
+    "duplicate_exact_pair": 103
+  },
+  "warning": "This is candidate gold data. It needs human/legal review before use as final gold evaluation data."
+}

@@ -1,10 +1,10 @@
 from pathlib import Path
 import json
-import random 
-from transformers import AutoTokinazer
+import random
+from transformers import AutoTokenizer
 
 
-MODEL_NAME="Qwen/Qwen2.5-3B-instruct"
+MODEL_NAME = "Qwen/Qwen2.5-3B-Instruct"
 
 SYSTEM_PROMPT = (
     "You are a legal assistant specialized in Moroccan law. "
@@ -15,19 +15,17 @@ SYSTEM_PROMPT = (
 )
 
 
-def load_json(path:Path):
-    rows=[]
-    with path.open("r",encoding="utf-8") as f:
-        for line_number,line in enumerate(f,start=1):
-            line.strip()
-            
+def load_jsonl(path: Path):
+    rows = []
+    with path.open("r", encoding="utf-8") as f:
+        for line_number, line in enumerate(f, start=1):
+            line = line.strip()
             if not line:
                 continue
-        item=json.loads(line)
-        if"input"not in item or "output"not in item:
-            raise ValueError(f"Line{line_number} must contain 'input' and 'output'.")
-        
-        rows.append(item)
+            item = json.loads(line)
+            if "input" not in item or "output" not in item:
+                raise ValueError(f"Line {line_number} must contain 'input' and 'output'.")
+            rows.append(item)
     return rows
 
 def convert_to_chat_text(item, tokenizer):
@@ -54,40 +52,38 @@ def convert_to_chat_text(item, tokenizer):
 
     return {"text": text}
 
-def save_jsonl(rows,path:Path):
-     path.parent.mkdir(parents=True, exist_ok=True)
-     with path.open("w",encoding="utf-8")as f:
-         for row in rows:
-             f.write(json.dumps(row,ensure_ascii=False)+"\n")
+def save_jsonl(rows, path: Path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8") as f:
+        for row in rows:
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
 
 def main():
-    raw_path=Path("data/raw_qa.jsnol")
-    train_path=Path("data/train.jsnol")
-    validation_path=Path("data/validation.jsnol")       
-    
-    tokenizer =AutoTokenizer.from_pretrained(
+    raw_path = Path("data/raw_qa.jsonl")
+    train_path = Path("data/train.jsonl")
+    validation_path = Path("data/validation.jsonl")
+
+    tokenizer = AutoTokenizer.from_pretrained(
         MODEL_NAME,
         trust_remote_code=True,
-    ) 
-    rows=load_json(raw_path)
-    
+    )
+    rows = load_jsonl(raw_path)
+
     random.seed(654)
-    random.shufffle(rows)
-    
-    formated_rows=[convert_to_chat_text(row,tokenizer) for row in rows]
-    split_index=int(len(formated_rows)*0.9)
-    train_rows=formated_rows[:split_index]
-    validation_rows=formated_rows[split_index:]
-    
-    save_jsonl(train_rows,train_path)
-    save_jsonl(validation_rows,validation_path)
-    
-    print(f"Total examples: {len(formated_rows)}")
+    random.shuffle(rows)
+
+    formatted_rows = [convert_to_chat_text(row, tokenizer) for row in rows]
+    split_index = int(len(formatted_rows) * 0.9)
+    train_rows = formatted_rows[:split_index]
+    validation_rows = formatted_rows[split_index:]
+
+    save_jsonl(train_rows, train_path)
+    save_jsonl(validation_rows, validation_path)
+
+    print(f"Total examples: {len(formatted_rows)}")
     print(f"Train examples: {len(train_rows)}")
     print(f"Validation examples: {len(validation_rows)}")
-    
-    if __name__== "__main__":
-        main()
-    
-    
-    
+
+
+if __name__ == "__main__":
+    main()
