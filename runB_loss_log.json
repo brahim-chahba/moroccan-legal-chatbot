@@ -1,0 +1,6 @@
+{"source": "moroccan-legal-chatbot/scripts/train_and_clean_pipeline.ipynb, cell 20 (HTML progress table)",
+ "steps": [10, 20, 30, 33],
+ "train_loss": [1.669846, 0.898058, 0.682887, 0.871942],
+ "val_loss": [1.491557, 0.841107, 0.785671, 0.784602],
+ "train_runtime_s": 2043.8174, "global_step": 33, "packed_sequences": 85,
+ "trainable_params": 29933568, "total_params_reported": 3115872256}
