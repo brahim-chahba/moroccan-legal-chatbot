@@ -1,0 +1,32 @@
+{
+  "seed": 42,
+  "raw_valid_json_rows": 1155,
+  "bad_json_rows": 0,
+  "clean_legal_qa_rows": 1105,
+  "rejected_rows": 50,
+  "refusal_rows_added": 120,
+  "total_augmented_rows": 1225,
+  "train_rows": 979,
+  "validation_rows": 121,
+  "test_rows": 125,
+  "language_distribution_all": {
+    "fr": 645,
+    "ar": 527,
+    "fr_or_en": 13,
+    "en": 40
+  },
+  "type_distribution_all": {
+    "legal_qa": 1105,
+    "out_of_scope_refusal": 120
+  },
+  "rejection_reasons": {
+    "duplicate_normalized": 50
+  },
+  "output_files": {
+    "cleaned_all": "/content/moroccan_law_cleaned_data/moroccan_law_cleaned_all.jsonl",
+    "train": "/content/moroccan_law_cleaned_data/moroccan_law_train.jsonl",
+    "validation": "/content/moroccan_law_cleaned_data/moroccan_law_validation.jsonl",
+    "test": "/content/moroccan_law_cleaned_data/moroccan_law_test.jsonl",
+    "rejected_csv": "/content/moroccan_law_cleaned_data/moroccan_law_rejected_examples.csv"
+  }
+}
